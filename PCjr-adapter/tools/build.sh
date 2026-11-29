@@ -11,3 +11,4 @@ python3 tools/route.py
 python3 tools/set_models.py
 kicad-cli pcb drc --schematic-parity --severity-all --exit-code-violations "$PWD/PCjr-adapter.kicad_pcb" -o /dev/null   # absolute: kicad-cli asserts on a relative schematic path
 python3 tools/export.py
+tools/case.sh
