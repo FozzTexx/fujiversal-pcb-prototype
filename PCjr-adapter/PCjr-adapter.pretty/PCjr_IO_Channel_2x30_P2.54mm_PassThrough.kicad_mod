@@ -744,5 +744,27 @@
 		(layers "*.Cu" "*.Mask")
 		(uuid "940efffc-97bf-5e86-a787-852b0481ae7a")
 	)
+	(model "${KIPRJMOD}/3d/IDC-Header_2x30_P2.54mm_Vertical.step"
+		(offset
+			(xyz 0 -2.54 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 -90)
+		)
+	)
+	(model "${KIPRJMOD}/3d/PinSocket_2x30_P2.54mm_Vertical.step"
+		(offset
+			(xyz 0 -2.54 -1.6)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 180 0 90)
+		)
+	)
 	(embedded_fonts no)
 )

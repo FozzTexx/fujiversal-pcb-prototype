@@ -45,11 +45,12 @@ selected with address and IO/-M.
 ### Board
 
 Four layers: signals, GND, +5V, signals. JLCPCB files are in `exports/` (gerbers, BOM and CPL for the
-SMD parts, with rotations measured against each part's EasyEDA footprint). J1 and J2 are fitted by
-hand. The AMP body outline and its two posts follow the jr-IDE's package.
+SMD parts, with rotations measured against each part's EasyEDA footprint); the schematic, layout views
+and 3D renders are in `docs/`. J1 and J2 are fitted by hand. The AMP body outline and its two posts
+follow the jr-IDE's package; in the renders J1 and J2 are stand-in models (`3d/README.md`).
 
 ### Build
 
 `tools/build.sh` regenerates the schematic and board from `tools/gen.py`, routes it with Freerouting
-2.4.1, checks DRC with schematic parity and writes `exports/`. Needs KiCad 10 and Java. Edit
+2.4.1, checks DRC with schematic parity and writes `exports/` and `docs/`. Needs KiCad 10 and Java. Edit
 `tools/gen.py`, not the KiCad files.

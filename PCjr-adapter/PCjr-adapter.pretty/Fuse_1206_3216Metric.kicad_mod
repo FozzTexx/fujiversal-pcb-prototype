@@ -97,7 +97,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.2)
 	)
-	(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
+	(model "${KIPRJMOD}/3d/Fuse_1206_3216Metric.step"
 		(offset
 			(xyz 0 0 0)
 		)
@@ -108,5 +108,4 @@
 			(xyz 0 0 0)
 		)
 	)
-
 )

@@ -79,7 +79,10 @@
 	)
 	(fp_poly
 		(pts
-			(xy -0.76 -1.16) (xy -1.04 -1.16) (xy -0.76 -1.44) (xy -0.76 -1.16)
+			(xy -0.76 -1.16)
+			(xy -1.04 -1.16)
+			(xy -0.76 -1.44)
+			(xy -0.76 -1.16)
 		)
 		(stroke
 			(width 0.12)
@@ -255,8 +258,7 @@
 		(thermal_bridge_angle 45)
 		(uuid "c44da805-c063-4a08-bb9b-74907d6e2e33")
 	)
-	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-583-8.step"
+	(model "${KIPRJMOD}/3d/SOT-583-8.step"
 		(offset
 			(xyz 0 0 0)
 		)
@@ -267,4 +269,5 @@
 			(xyz 0 0 0)
 		)
 	)
+	(embedded_fonts no)
 )

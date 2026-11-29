@@ -2644,5 +2644,16 @@
 		)
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/3d/ISA_8bit_Socket_Straddle.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 	(embedded_fonts no)
 )

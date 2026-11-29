@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Fab outputs for the routed PCjr-adapter.kicad_pcb: JLCPCB gerbers + drills (zip), BOM and CPL for
-the SMD parts, and the schematic PDF, all in exports/.
+"""Outputs for the routed PCjr-adapter.kicad_pcb: JLCPCB gerbers + drills (zip), BOM and CPL for the SMD
+parts in exports/; the schematic PDF, layout views, assembly drawing and 3D renders in docs/.
 
 JLCPCB places each part by the EasyEDA footprint of its LCSC code, so the CPL adds a correction measured
 per (footprint, LCSC) against our footprints (rotation CCW in degrees, EasyEDA origin in our footprint
@@ -14,6 +14,7 @@ sys.path.insert(0, HERE)
 import gen as G
 
 EXP = os.path.join(G.PRJ, 'exports')
+DOCS = os.path.join(G.PRJ, 'docs')
 JLC = {   # (footprint, LCSC) -> (rotation correction, (dx, dy) mm)
     ('R_0603_1608Metric', 'C23186'): (0, (0, 0)), ('R_0603_1608Metric', 'C4216'): (0, (0, 0)),
     ('R_0603_1608Metric', 'C25804'): (0, (0, 0)), ('R_0603_1608Metric', 'C21190'): (0, (0, 0)),
@@ -72,12 +73,27 @@ def bom_cpl():
     return len(parts)
 
 
+def docs():
+    """The schematic PDF, layout views, an assembly drawing and the 3D renders, as the fujinet-hardware boards."""
+    os.makedirs(DOCS, exist_ok=True)
+    run('kicad-cli', 'sch', 'export', 'pdf', '-o', os.path.join(DOCS, G.NAME + '-schematic.pdf'), G.SCH)
+    run('kicad-cli', 'pcb', 'export', 'svg', '--layers', 'F.Cu,F.SilkS,F.Mask,Edge.Cuts', '--mode-single',
+        '--fit-page-to-board', '-o', os.path.join(DOCS, 'layout-front.svg'), G.PCB)
+    run('kicad-cli', 'pcb', 'export', 'svg', '--layers', 'B.Cu,B.SilkS,B.Mask,Edge.Cuts', '--mode-single',
+        '--mirror', '--fit-page-to-board', '-o', os.path.join(DOCS, 'layout-back.svg'), G.PCB)
+    run('kicad-cli', 'pcb', 'export', 'pdf', '--layers', 'F.Fab,F.SilkS,Edge.Cuts', '--mode-single',
+        '--include-border-title', '-o', os.path.join(DOCS, 'assembly-top.pdf'), G.PCB)
+    for side, fn in (('top', 'board-top.png'), ('bottom', 'board-bottom.png')):
+        run('kicad-cli', 'pcb', 'render', '--side', side, '--width', '1600', '--height', '1250',
+            '--quality', 'high', '--background', 'opaque', '-o', os.path.join(DOCS, fn), G.PCB)
+
+
 def main():
     os.makedirs(EXP, exist_ok=True)
     zp = gerbers()
     n = bom_cpl()
-    run('kicad-cli', 'sch', 'export', 'pdf', '-o', os.path.join(EXP, G.NAME + '-schematic.pdf'), G.SCH)
-    print('wrote', os.path.relpath(zp, G.PRJ), '+ BOM/CPL (%d SMD parts) + schematic PDF' % n)
+    docs()
+    print('wrote', os.path.relpath(zp, G.PRJ), '+ BOM/CPL (%d SMD parts); docs/: schematic, layout, renders' % n)
 
 
 if __name__ == '__main__':
